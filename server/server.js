@@ -6,6 +6,7 @@ import "dotenv/config"
 import { errorHandler } from './data/server-assets/assets.js';
 import { connectDB } from './config/db.js';
 import authRouter from './routes/authRoutes.js';
+import botRouter from './routes/botRoutes.js';
 
 const app = express()
 
@@ -14,7 +15,8 @@ app.use(cookieParser())
 app.use(express.json())
 
 app.get("/", (_req,res)=>res.send("Server is Live"))
-app.unsubscribe("/api/auth", authRouter)
+app.use("/api/auth", authRouter)
+app.use("/api/bots", botRouter)
 
 app.use(errorHandler)
 
