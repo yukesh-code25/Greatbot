@@ -1,6 +1,6 @@
-import { use } from "react";
-import { User } from "../models/User.js";
 
+import { User } from "../models/User.js";
+import jwt from "jsonwebtoken";
 import bcrypt from 'bcrypt'
 
 // Register  a new user and  return auth token 
@@ -13,7 +13,7 @@ export  async function signup(req,res) {
      if(!password){
         return res.status(409).json({error:"password is required"})
     }   
-    
+
     const passwordHash = await bcrypt.hash(password,10);
     const user = await  User.create({name,email, passwordHash});
 
